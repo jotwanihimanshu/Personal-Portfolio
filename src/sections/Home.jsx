@@ -30,15 +30,15 @@ const Home = () => {
   }, [subIndex, index, deleting]);
 
   // Smooth scroll handler
-  const handleSmoothScroll = (e) => {
-    e.preventDefault();
-    const target = document.querySelector('#work');
-    if (target) {
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
+  const smoothScrollTo = (elementId) => {
+    const element = document.getElementById(elementId);
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
       });
     }
+    setOpen(false);
   };
 
    const handleResumeDownload = () => {
@@ -78,8 +78,8 @@ const Home = () => {
         <p className="text-lg text-gray-600 mb-6 font-semibold">“Turning ideas into interactive, full-stack web experiences.”</p>
         <div className="flex gap-3 justify-center sm:justify-normal ">
         <a
-          href="#work"
-          onClick={handleSmoothScroll}
+          
+          onClick={() => smoothScrollTo("work")}
           className="px-6 py-3 bg-[#7C3AED] text-white rounded-lg shadow hover:bg-[#420cc2] transition-colors duration-300"
         >
           View My Work
@@ -111,7 +111,8 @@ const Home = () => {
 
       {/* 🔽 Arrow Down */}
       <a
-        href="#about"
+        
+        onClick={() => smoothScrollTo("about")}
         className="absolute bottom-6 left-1/2 -translate-x-1/2 cursor-pointer "
       >
         <motion.div
