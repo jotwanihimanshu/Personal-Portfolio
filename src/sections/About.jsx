@@ -19,6 +19,7 @@ const About = () => {
           <img
             src={aboutPic}
             alt="About Himanshu"
+            loading="lazy"   // ✅ Lazy loading added
             className="w-72 h-72 rounded-2xl object-cover shadow-lg"
           />
         </div>
@@ -28,7 +29,7 @@ const About = () => {
           <p className="text-lg text-gray-600 ">
             I’m a <b>Full Stack MERN Developer</b> with experience building modern, scalable, and
             high-performance web applications. I specialize in <b>React, Node.js, MongoDB</b>,  
-            and <b>Tailwind Css</b> . My goal is to craft intuitive, user-friendly interfaces and robust backends
+            and <b>Tailwind Css</b>. My goal is to craft intuitive, user-friendly interfaces and robust backends
             using <b>Genrative AI</b>.
           </p>
           <p className="text-lg text-gray-600 ">

@@ -74,10 +74,16 @@ const Work = () => {
             transition={{ duration: 0.5, delay: i * 0.08 }}
             viewport={{ once: true }}
           >
-            <img
+            {/* Thumbnail with fade-in + lazy load */}
+            <motion.img
               src={project.images[0]}
               alt={project.title}
+              loading="lazy"
               className="w-full h-48 object-cover"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
             />
             <div className="p-4 text-center">
               <h3 className="font-bold text-lg my-2">{project.title}</h3>
@@ -120,10 +126,14 @@ const Work = () => {
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
             >
-              <img
+              <motion.img
                 src={selectedProject.images[currentImage]}
                 alt="Project"
+                loading="lazy"
                 className="max-h-full max-w-full object-contain"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5 }}
               />
               {isHovered && (
                 <>
